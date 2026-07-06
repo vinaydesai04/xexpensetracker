@@ -1,0 +1,211 @@
+/* Global layout */
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background-color: #f4f5f7;
+}
+
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+/* Headings */
+h1 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+h2 {
+  margin: 0 0 0.75rem 0;
+}
+
+/* Common card style */
+.card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  box-sizing: border-box;
+}
+
+/* Top Section: three cards in one row */
+.top-section {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Wallet and expenses text */
+.wallet-card p,
+.expenses-card p {
+  margin: 0 0 0.75rem 0;
+}
+
+/* Make "+ Add Income" and "+ Add Expense" visually distinct */
+.wallet-card button {
+  background-color: #16a34a; /* green */
+}
+
+.wallet-card button:hover {
+  background-color: #15803d;
+}
+
+.expenses-card button {
+  background-color: #dc2626; /* red */
+}
+
+.expenses-card button:hover {
+  background-color: #b91c1c;
+}
+
+/* Summary card: center chart content */
+.summary-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Bottom Section: two-column split */
+.bottom-section {
+  display: grid;
+  grid-template-columns: 2fr 1fr; /* wider transactions, narrower trends */
+  gap: 1rem;
+}
+
+/* Transactions list card on left */
+.bottom-left .expense-list {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+/* Trends card on right */
+.bottom-right .chart-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+/* Expense list internals */
+.expense-list h2 {
+  margin-bottom: 0.75rem;
+}
+
+.expense-list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.expense-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.expense-item:last-child {
+  border-bottom: none;
+}
+
+.expense-main {
+  display: flex;
+  flex-direction: column;
+}
+
+.expense-main strong {
+  font-size: 0.95rem;
+}
+
+.expense-meta {
+  display: flex;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+.expense-actions-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+/* Buttons (base) */
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  padding: 0.6rem 1rem;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+button:hover {
+  filter: brightness(0.95);
+}
+
+/* Modal styles (unchanged from before) */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+.modal {
+  background: #ffffff;
+  padding: 1.5rem;
+  border-radius: 8px;
+  max-width: 360px;
+  width: 100%;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.form-row {
+  margin-bottom: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.form-row label {
+  font-size: 0.85rem;
+  color: #374151;
+}
+
+.form-row input,
+.form-row select {
+  padding: 0.45rem 0.55rem;
+  border-radius: 4px;
+  border: 1px solid #d1d5db;
+  font-size: 0.9rem;
+}
+
+.modal-actions {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+/* Responsive: stack sections on smaller screens */
+@media (max-width: 767px) {
+  .top-section {
+    grid-template-columns: 1fr;
+  }
+
+  .bottom-section {
+    grid-template-columns: 1fr;
+  }
+}
